@@ -9,11 +9,15 @@
 <body>
   <main class="app">
     <header class="header">
-      <h1>Vibe Task Tracker</h1>
-      <p class="subtitle">Управляй задачами спринта без лишнего шума</p>
+      <div>
+        <h1>Vibe Task Tracker</h1>
+        <p class="subtitle">Управляй задачами спринта без лишнего шума</p>
+      </div>
+      <span id="tasks-counter" class="counter-badge">Осталось: 0</span>
     </header>
 
     <form id="task-form" class="task-form" novalidate>
+      <label class="field-label" for="task-input">Новая задача</label>
       <div class="input-group">
         <input
           type="text"
@@ -31,18 +35,32 @@
       <p id="error-message" class="error-message" aria-live="polite"></p>
     </form>
 
-    <section class="controls">
+    <section class="toolbar" aria-label="Поиск и фильтрация">
+      <div class="search-box">
+        <input
+          type="search"
+          id="search-input"
+          placeholder="Быстрый поиск по задачам..."
+          autocomplete="off"
+        />
+      </div>
       <div class="filters" role="group" aria-label="Фильтр задач">
         <button type="button" class="filter-btn active" data-filter="all">Все</button>
         <button type="button" class="filter-btn" data-filter="active">Активные</button>
         <button type="button" class="filter-btn" data-filter="completed">Выполненные</button>
       </div>
-      <span id="tasks-counter" class="counter">Осталось: 0</span>
+    </section>
+
+    <section class="priority-legend" aria-label="Обозначения приоритетов">
+      <span class="legend-pill high">Высокий</span>
+      <span class="legend-pill medium">Средний</span>
+      <span class="legend-pill low">Низкий</span>
     </section>
 
     <ul id="task-list" class="task-list"></ul>
 
     <footer class="footer">
+      <span class="storage-note">Автосохранение в браузере</span>
       <button type="button" id="clear-completed" class="btn-secondary">
         Очистить выполненные
       </button>
