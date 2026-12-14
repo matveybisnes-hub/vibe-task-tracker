@@ -6,39 +6,64 @@
 
 body {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  background: radial-gradient(circle at top, #1e293b 0%, #090d16 70%);
+  background: radial-gradient(circle at top left, #1e293b 0%, #070b14 75%);
   color: #f8fafc;
   min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  padding: 40px 16px;
+  padding: 28px 20px 48px;
 }
 
-.app {
+.workspace {
   width: 100%;
-  max-width: 640px;
-  background: #141c2f;
-  border: 1px solid #26334d;
-  border-radius: 18px;
-  padding: 28px;
-  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45);
-  height: fit-content;
+  max-width: 1040px;
+  margin: 0 auto;
 }
 
-.header {
+/* Скрываем системные радиокнопки */
+.tab-radio {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Верхняя шапка во всю ширину */
+.topbar {
   display: flex;
   justify-content: space-between;
-  align-items: flex-start;
-  gap: 12px;
-  margin-bottom: 22px;
-  padding-bottom: 16px;
-  border-bottom: 1px solid #243049;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  background: #111827;
+  border: 1px solid #243049;
+  border-radius: 16px;
+  padding: 20px 24px;
+  margin-bottom: 16px;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
 }
 
-.header h1 {
-  font-size: 26px;
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand-logo {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 16px;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+}
+
+.brand h1 {
+  font-size: 24px;
   letter-spacing: -0.02em;
-  margin-bottom: 4px;
+  margin-bottom: 3px;
 }
 
 .subtitle {
@@ -46,17 +71,106 @@ body {
   font-size: 14px;
 }
 
+.topbar-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
 .counter-badge {
   background: rgba(59, 130, 246, 0.16);
   border: 1px solid rgba(59, 130, 246, 0.45);
   color: #93c5fd;
-  padding: 6px 12px;
+  padding: 7px 14px;
   border-radius: 999px;
   font-size: 13px;
   font-weight: 600;
-  white-space: nowrap;
 }
 
+.sync-badge {
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  color: #6ee7b7;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* Панель вкладок */
+.tabs-nav {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(150px, 1fr));
+  gap: 10px;
+  background: #111827;
+  border: 1px solid #243049;
+  border-radius: 14px;
+  padding: 8px;
+  margin-bottom: 18px;
+}
+
+.tab-link {
+  text-align: center;
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #94a3b8;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  user-select: none;
+}
+
+.tab-link:hover {
+  color: #f8fafc;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+/* Подсветка активной вкладки */
+#tab-tasks:checked ~ .tabs-nav label[for="tab-tasks"],
+#tab-guide:checked ~ .tabs-nav label[for="tab-guide"],
+#tab-scenarios:checked ~ .tabs-nav label[for="tab-scenarios"],
+#tab-about:checked ~ .tabs-nav label[for="tab-about"] {
+  background: #3b82f6;
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(59, 130, 246, 0.35);
+}
+
+/* Скрываем все панели вкладок и показываем только выбранную */
+.tab-panel {
+  display: none;
+  background: #111827;
+  border: 1px solid #243049;
+  border-radius: 18px;
+  padding: 28px;
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45);
+}
+
+#tab-tasks:checked ~ .main-grid .panel-tasks,
+#tab-guide:checked ~ .main-grid .panel-guide,
+#tab-scenarios:checked ~ .main-grid .panel-scenarios,
+#tab-about:checked ~ .main-grid .panel-about {
+  display: block;
+}
+
+.panel-header {
+  margin-bottom: 22px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #1f2937;
+}
+
+.panel-header h2 {
+  font-size: 20px;
+  margin-bottom: 6px;
+}
+
+.panel-header p {
+  color: #94a3b8;
+  font-size: 14px;
+}
+
+/* Форма добавления задачи */
 .field-label {
   display: block;
   font-size: 12px;
@@ -69,17 +183,16 @@ body {
 
 .input-group {
   display: flex;
-  gap: 8px;
+  gap: 10px;
   flex-wrap: wrap;
 }
 
 input[type="text"],
-input[type="search"],
 select {
-  background: #0b1120;
+  background: #090e1a;
   border: 1px solid #2b3a55;
   color: #f8fafc;
-  padding: 12px 14px;
+  padding: 13px 16px;
   border-radius: 10px;
   font-size: 15px;
   outline: none;
@@ -88,11 +201,10 @@ select {
 
 input[type="text"] {
   flex: 1;
-  min-width: 210px;
+  min-width: 260px;
 }
 
 input[type="text"]:focus,
-input[type="search"]:focus,
 select:focus {
   border-color: #3b82f6;
   box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
@@ -102,60 +214,50 @@ select:focus {
   background: #3b82f6;
   color: #ffffff;
   border: none;
-  padding: 12px 18px;
+  padding: 13px 22px;
   border-radius: 10px;
   font-weight: 600;
   font-size: 14px;
   cursor: pointer;
-  transition: background 0.2s, transform 0.1s;
+  transition: background 0.2s;
 }
 
 .btn-primary:hover {
   background: #2563eb;
 }
 
-.btn-primary:active {
-  transform: scale(0.98);
-}
-
 .error-message {
   color: #f87171;
   font-size: 13px;
   min-height: 20px;
-  margin-top: 6px;
+  margin-top: 8px;
 }
 
+/* Панель фильтров и легенды */
 .toolbar {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   flex-wrap: wrap;
-  margin: 14px 0 10px;
-}
-
-.search-box {
-  flex: 1;
-  min-width: 190px;
-}
-
-.search-box input[type="search"] {
-  width: 100%;
-  padding: 8px 12px;
-  font-size: 13px;
+  margin: 14px 0 18px;
+  padding: 12px 14px;
+  background: #0b1120;
+  border: 1px solid #1e293b;
+  border-radius: 12px;
 }
 
 .filters {
   display: flex;
-  gap: 6px;
+  gap: 8px;
   flex-wrap: wrap;
 }
 
 .filter-btn {
-  background: #0b1120;
+  background: #111827;
   border: 1px solid #2b3a55;
   color: #cbd5e1;
-  padding: 7px 12px;
+  padding: 8px 14px;
   border-radius: 8px;
   font-size: 13px;
   cursor: pointer;
@@ -164,7 +266,7 @@ select:focus {
 
 .filter-btn:hover {
   border-color: #475569;
-  color: #f8fafc;
+  color: #ffffff;
 }
 
 .filter-btn.active {
@@ -177,13 +279,12 @@ select:focus {
 .priority-legend {
   display: flex;
   gap: 8px;
-  margin-bottom: 14px;
   flex-wrap: wrap;
 }
 
 .legend-pill {
-  font-size: 11px;
-  padding: 3px 9px;
+  font-size: 12px;
+  padding: 4px 10px;
   border-radius: 999px;
   font-weight: 600;
 }
@@ -203,21 +304,23 @@ select:focus {
   color: #6ee7b7;
 }
 
+/* Список задач */
 .task-list {
   list-style: none;
   display: flex;
   flex-direction: column;
   gap: 10px;
-  margin-bottom: 20px;
+  min-height: 180px;
+  margin-bottom: 22px;
 }
 
 .task-item {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: #0b1120;
+  background: #090e1a;
   border: 1px solid #1e293b;
-  padding: 12px 14px;
+  padding: 14px 16px;
   border-radius: 12px;
   border-left: 4px solid #64748b;
 }
@@ -251,7 +354,7 @@ select:focus {
   font-size: 20px;
   line-height: 1;
   cursor: pointer;
-  padding: 4px 8px;
+  padding: 4px 10px;
   border-radius: 6px;
 }
 
@@ -263,21 +366,24 @@ select:focus {
 .empty-state {
   text-align: center;
   color: #64748b;
-  padding: 26px 0;
-  font-size: 14px;
+  padding: 48px 0;
+  font-size: 15px;
+  border: 1px dashed #243049;
+  border-radius: 12px;
 }
 
-.footer {
+.panel-footer {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
   gap: 12px;
-  padding-top: 14px;
-  border-top: 1px solid #243049;
+  padding-top: 16px;
+  border-top: 1px solid #1f2937;
 }
 
 .storage-note {
-  font-size: 12px;
+  font-size: 13px;
   color: #64748b;
 }
 
@@ -285,7 +391,7 @@ select:focus {
   background: transparent;
   border: 1px solid #2b3a55;
   color: #cbd5e1;
-  padding: 8px 14px;
+  padding: 9px 16px;
   border-radius: 8px;
   font-size: 13px;
   cursor: pointer;
@@ -295,4 +401,83 @@ select:focus {
   color: #ffffff;
   border-color: #475569;
   background: rgba(255, 255, 255, 0.04);
+}
+
+/* Карточки на остальных вкладках */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.info-card {
+  background: #090e1a;
+  border: 1px solid #1e293b;
+  border-radius: 14px;
+  padding: 20px;
+}
+
+.info-card.border-high { border-top: 3px solid #ef4444; }
+.info-card.border-medium { border-top: 3px solid #f59e0b; }
+.info-card.border-low { border-top: 3px solid #10b981; }
+
+.info-card h3 {
+  font-size: 17px;
+  margin: 12px 0 8px;
+}
+
+.info-card p {
+  color: #94a3b8;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.card-tag {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.card-tag.high { background: rgba(239, 68, 68, 0.15); color: #fca5a5; }
+.card-tag.medium { background: rgba(245, 158, 11, 0.15); color: #fcd34d; }
+.card-tag.low { background: rgba(16, 185, 129, 0.15); color: #6ee7b7; }
+.card-tag.neutral { background: rgba(59, 130, 246, 0.15); color: #93c5fd; }
+.card-tag.code { background: rgba(168, 85, 247, 0.15); color: #d8b4fe; font-family: monospace; }
+
+.rules-box {
+  background: #090e1a;
+  border: 1px solid #1e293b;
+  border-radius: 14px;
+  padding: 20px;
+}
+
+.rules-box h3 {
+  font-size: 17px;
+  margin-bottom: 12px;
+}
+
+.rules-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: #cbd5e1;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.rules-list code {
+  background: #1e293b;
+  padding: 2px 6px;
+  border-radius: 4px;
+  color: #93c5fd;
+}
+
+@media (max-width: 720px) {
+  .tabs-nav {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }

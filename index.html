@@ -3,69 +3,200 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vibe Task Tracker</title>
+  <title>Vibe Task Tracker — Workspace</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <main class="app">
-    <header class="header">
-      <div>
-        <h1>Vibe Task Tracker</h1>
-        <p class="subtitle">Управляй задачами спринта без лишнего шума</p>
+  <div class="workspace">
+    <!-- Скрытые переключатели вкладок (работают на чистом CSS без правки JS) -->
+    <input type="radio" name="app-tabs" id="tab-tasks" class="tab-radio" checked />
+    <input type="radio" name="app-tabs" id="tab-guide" class="tab-radio" />
+    <input type="radio" name="app-tabs" id="tab-scenarios" class="tab-radio" />
+    <input type="radio" name="app-tabs" id="tab-about" class="tab-radio" />
+
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo">VT</div>
+        <div>
+          <h1>Vibe Task Tracker</h1>
+          <p class="subtitle">Рабочее пространство для управления задачами спринта</p>
+        </div>
       </div>
-      <span id="tasks-counter" class="counter-badge">Осталось: 0</span>
+
+      <div class="topbar-status">
+        <span id="tasks-counter" class="counter-badge">Осталось: 0</span>
+        <span class="sync-badge">LocalStorage: Активно</span>
+      </div>
     </header>
 
-    <form id="task-form" class="task-form" novalidate>
-      <label class="field-label" for="task-input">Новая задача</label>
-      <div class="input-group">
-        <input
-          type="text"
-          id="task-input"
-          placeholder="Что нужно сделать? (минимум 3 символа)..."
-          autocomplete="off"
-        />
-        <select id="priority-select" aria-label="Приоритет">
-          <option value="low">Низкий</option>
-          <option value="medium" selected>Средний</option>
-          <option value="high">Высокий</option>
-        </select>
-        <button type="submit" class="btn-primary">Добавить</button>
-      </div>
-      <p id="error-message" class="error-message" aria-live="polite"></p>
-    </form>
+    <nav class="tabs-nav" aria-label="Разделы приложения">
+      <label for="tab-tasks" class="tab-link" data-tab="tasks">
+        1. Задачи спринта
+      </label>
+      <label for="tab-guide" class="tab-link" data-tab="guide">
+        2. Приоритеты и правила
+      </label>
+      <label for="tab-scenarios" class="tab-link" data-tab="scenarios">
+        3. Сценарии работы
+      </label>
+      <label for="tab-about" class="tab-link" data-tab="about">
+        4. Архитектура MVP
+      </label>
+    </nav>
 
-    <section class="toolbar" aria-label="Поиск и фильтрация">
-      <div class="search-box">
-        <input
-          type="search"
-          id="search-input"
-          placeholder="Быстрый поиск по задачам..."
-          autocomplete="off"
-        />
-      </div>
-      <div class="filters" role="group" aria-label="Фильтр задач">
-        <button type="button" class="filter-btn active" data-filter="all">Все</button>
-        <button type="button" class="filter-btn" data-filter="active">Активные</button>
-        <button type="button" class="filter-btn" data-filter="completed">Выполненные</button>
-      </div>
-    </section>
+    <main class="main-grid">
+      <!-- ВКЛАДКА 1: ОСНОВНОЙ ТРЕКЕР ЗАДАЧ -->
+      <section class="tab-panel panel-tasks">
+        <div class="panel-header">
+          <div>
+            <h2>Управление задачами</h2>
+            <p>Добавляйте задачи, назначайте приоритет, фильтруйте статус и отслеживайте прогресс.</p>
+          </div>
+        </div>
 
-    <section class="priority-legend" aria-label="Обозначения приоритетов">
-      <span class="legend-pill high">Высокий</span>
-      <span class="legend-pill medium">Средний</span>
-      <span class="legend-pill low">Низкий</span>
-    </section>
+        <form id="task-form" class="task-form" novalidate>
+          <label class="field-label" for="task-input">Новая задача (валидация от 3 символов)</label>
+          <div class="input-group">
+            <input
+              type="text"
+              id="task-input"
+              placeholder="Например: Подготовить демо проекта на Vercel..."
+              autocomplete="off"
+            />
+            <select id="priority-select" aria-label="Приоритет">
+              <option value="low">Низкий приоритет</option>
+              <option value="medium" selected>Средний приоритет</option>
+              <option value="high">Высокий приоритет</option>
+            </select>
+            <button type="submit" class="btn-primary">Добавить задачу</button>
+          </div>
+          <p id="error-message" class="error-message" aria-live="polite"></p>
+        </form>
 
-    <ul id="task-list" class="task-list"></ul>
+        <div class="toolbar">
+          <div class="filters" role="group" aria-label="Фильтр задач">
+            <button type="button" class="filter-btn active" data-filter="all">Все задачи</button>
+            <button type="button" class="filter-btn" data-filter="active">Активные</button>
+            <button type="button" class="filter-btn" data-filter="completed">Выполненные</button>
+          </div>
 
-    <footer class="footer">
-      <span class="storage-note">Автосохранение в браузере</span>
-      <button type="button" id="clear-completed" class="btn-secondary">
-        Очистить выполненные
-      </button>
-    </footer>
-  </main>
+          <div class="priority-legend" aria-label="Цветовая индикация">
+            <span class="legend-pill high">Высокий</span>
+            <span class="legend-pill medium">Средний</span>
+            <span class="legend-pill low">Низкий</span>
+          </div>
+        </div>
+
+        <ul id="task-list" class="task-list"></ul>
+
+        <footer class="panel-footer">
+          <span class="storage-note">Все изменения автоматически сохраняются в памяти браузера</span>
+          <button type="button" id="clear-completed" class="btn-secondary">
+            Очистить выполненные
+          </button>
+        </footer>
+      </section>
+
+      <!-- ВКЛАДКА 2: ПРИОРИТЕТЫ И ПРАВИЛА ВАЛИДАЦИИ -->
+      <section class="tab-panel panel-guide">
+        <div class="panel-header">
+          <div>
+            <h2>Система приоритетов и проверка данных</h2>
+            <p>Как приложение защищает данные от ошибок ввода и распределяет нагрузку.</p>
+          </div>
+        </div>
+
+        <div class="cards-grid">
+          <article class="info-card border-high">
+            <span class="card-tag high">Высокий приоритет</span>
+            <h3>Критичные задачи спринта</h3>
+            <p>Задачи с жёстким дедлайном: деплой, исправление багов, подготовка к защите проекта.</p>
+          </article>
+
+          <article class="info-card border-medium">
+            <span class="card-tag medium">Средний приоритет</span>
+            <h3>Плановая разработка</h3>
+            <p>Основные функции интерфейса, улучшение стилей, проверка фильтров и пользовательских сценариев.</p>
+          </article>
+
+          <article class="info-card border-low">
+            <span class="card-tag low">Низкий приоритет</span>
+            <h3>Дополнительные улучшения</h3>
+            <p>Косметические правки, рефакторинг комментариев и второстепенные заметки.</p>
+          </article>
+        </div>
+
+        <div class="rules-box">
+          <h3>Встроенная защита от некорректного ввода</h3>
+          <ul class="rules-list">
+            <li><strong>Защита от пустых строк:</strong> пробелы в начале и конце автоматически обрезаются методом <code>.trim()</code>.</li>
+            <li><strong>Минимальная длина:</strong> название задачи должно содержать минимум 3 символа, иначе выводится предупреждение.</li>
+            <li><strong>Безопасный рендеринг:</strong> спецсимволы HTML экранируются перед выводом в DOM.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ВКЛАДКА 3: СЦЕНАРИИ ИСПОЛЬЗОВАНИЯ -->
+      <section class="tab-panel panel-scenarios">
+        <div class="panel-header">
+          <div>
+            <h2>Сценарии использования трекера</h2>
+            <p>Практические способы работы с приложением в учебном и командном процессе.</p>
+          </div>
+        </div>
+
+        <div class="cards-grid">
+          <article class="info-card">
+            <span class="card-tag neutral">Сценарий 1</span>
+            <h3>Подготовка к экзамену и защите</h3>
+            <p>Разбейте подготовку на короткие шаги: проверка репозитория, тест деплоя, репетиция демо на 5 минут.</p>
+          </article>
+
+          <article class="info-card">
+            <span class="card-tag neutral">Сценарий 2</span>
+            <h3>Ежедневный личный спринт</h3>
+            <p>Используйте фильтр «Активные», чтобы фокусироваться только на невыполненных задачах, а в конце дня нажимайте «Очистить выполненные».</p>
+          </article>
+
+          <article class="info-card">
+            <span class="card-tag neutral">Сценарий 3</span>
+            <h3>Контроль багов после релиза</h3>
+            <p>Заносите найденные недочёты с высоким приоритетом и закрывайте их по мере исправления и пуша в GitHub.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- ВКЛАДКА 4: АРХИТЕКТУРА MVP -->
+      <section class="tab-panel panel-about">
+        <div class="panel-header">
+          <div>
+            <h2>Модульная архитектура проекта</h2>
+            <p>Приложение разделено на независимые слои ответственности без дублирования кода.</p>
+          </div>
+        </div>
+
+        <div class="cards-grid">
+          <article class="info-card">
+            <span class="card-tag code">js/app.js</span>
+            <h3>Контроллер и события</h3>
+            <p>Обрабатывает отправку формы, валидацию длины текста, переключение фильтров, удаление и очистку списка.</p>
+          </article>
+
+          <article class="info-card">
+            <span class="card-tag code">js/ui.js</span>
+            <h3>Слой интерфейса (DOM)</h3>
+            <p>Отвечает за отрисовку карточек задач, подсветку активного фильтра, счётчик оставшихся задач и вывод ошибок.</p>
+          </article>
+
+          <article class="info-card">
+            <span class="card-tag code">js/storage.js</span>
+            <h3>Хранилище и безопасность</h3>
+            <p>Сохраняет и загружает состояние из <code>localStorage</code> в формате JSON и экранирует пользовательский ввод.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
 
   <script type="module" src="js/app.js"></script>
 </body>
