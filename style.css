@@ -18,14 +18,12 @@ body {
   margin: 0 auto;
 }
 
-/* Скрываем системные радиокнопки */
 .tab-radio {
   position: absolute;
   opacity: 0;
   pointer-events: none;
 }
 
-/* Верхняя шапка во всю ширину */
 .topbar {
   display: flex;
   justify-content: space-between;
@@ -37,7 +35,6 @@ body {
   border-radius: 16px;
   padding: 20px 24px;
   margin-bottom: 16px;
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
 }
 
 .brand {
@@ -50,19 +47,17 @@ body {
   width: 44px;
   height: 44px;
   border-radius: 12px;
-  background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+  background: #3b82f6;
   display: flex;
   align-items: center;
   justify-content: center;
   font-weight: 800;
   font-size: 16px;
-  letter-spacing: 0.04em;
   color: #ffffff;
 }
 
 .brand h1 {
   font-size: 24px;
-  letter-spacing: -0.02em;
   margin-bottom: 3px;
 }
 
@@ -95,10 +90,9 @@ body {
   padding: 7px 14px;
   border-radius: 999px;
   font-size: 13px;
-  font-weight: 500;
+  font-weight: 600;
 }
 
-/* Панель вкладок */
 .tabs-nav {
   display: grid;
   grid-template-columns: repeat(4, minmax(150px, 1fr));
@@ -127,30 +121,26 @@ body {
   background: rgba(255, 255, 255, 0.04);
 }
 
-/* Подсветка активной вкладки */
 #tab-tasks:checked ~ .tabs-nav label[for="tab-tasks"],
-#tab-guide:checked ~ .tabs-nav label[for="tab-guide"],
-#tab-scenarios:checked ~ .tabs-nav label[for="tab-scenarios"],
-#tab-about:checked ~ .tabs-nav label[for="tab-about"] {
+#tab-quick:checked ~ .tabs-nav label[for="tab-quick"],
+#tab-controls:checked ~ .tabs-nav label[for="tab-controls"],
+#tab-demo:checked ~ .tabs-nav label[for="tab-demo"] {
   background: #3b82f6;
   color: #ffffff;
-  box-shadow: 0 6px 16px rgba(59, 130, 246, 0.35);
 }
 
-/* Скрываем все панели вкладок и показываем только выбранную */
 .tab-panel {
   display: none;
   background: #111827;
   border: 1px solid #243049;
   border-radius: 18px;
   padding: 28px;
-  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45);
 }
 
 #tab-tasks:checked ~ .main-grid .panel-tasks,
-#tab-guide:checked ~ .main-grid .panel-guide,
-#tab-scenarios:checked ~ .main-grid .panel-scenarios,
-#tab-about:checked ~ .main-grid .panel-about {
+#tab-quick:checked ~ .main-grid .panel-quick,
+#tab-controls:checked ~ .main-grid .panel-controls,
+#tab-demo:checked ~ .main-grid .panel-demo {
   display: block;
 }
 
@@ -170,7 +160,6 @@ body {
   font-size: 14px;
 }
 
-/* Форма добавления задачи */
 .field-label {
   display: block;
   font-size: 12px;
@@ -196,34 +185,77 @@ select {
   border-radius: 10px;
   font-size: 15px;
   outline: none;
-  transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 input[type="text"] {
   flex: 1;
-  min-width: 260px;
+  min-width: 240px;
 }
 
 input[type="text"]:focus,
 select:focus {
   border-color: #3b82f6;
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+.btn-primary,
+.btn-secondary,
+.btn-small {
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: all 0.15s ease;
 }
 
 .btn-primary {
   background: #3b82f6;
   color: #ffffff;
-  border: none;
   padding: 13px 22px;
-  border-radius: 10px;
-  font-weight: 600;
   font-size: 14px;
-  cursor: pointer;
-  transition: background 0.2s;
 }
 
 .btn-primary:hover {
   background: #2563eb;
+}
+
+.btn-secondary {
+  background: #090e1a;
+  border: 1px solid #2b3a55;
+  color: #cbd5e1;
+  padding: 11px 18px;
+  font-size: 13px;
+}
+
+.btn-secondary:hover {
+  color: #ffffff;
+  border-color: #475569;
+}
+
+.btn-small {
+  padding: 10px 16px;
+  font-size: 13px;
+}
+
+.btn-high {
+  background: rgba(239, 68, 68, 0.2);
+  border: 1px solid rgba(239, 68, 68, 0.5);
+  color: #fca5a5;
+}
+
+.btn-medium {
+  background: rgba(245, 158, 11, 0.2);
+  border: 1px solid rgba(245, 158, 11, 0.5);
+  color: #fcd34d;
+}
+
+.btn-low {
+  background: rgba(16, 185, 129, 0.2);
+  border: 1px solid rgba(16, 185, 129, 0.5);
+  color: #6ee7b7;
 }
 
 .error-message {
@@ -233,7 +265,6 @@ select:focus {
   margin-top: 8px;
 }
 
-/* Панель фильтров и легенды */
 .toolbar {
   display: flex;
   justify-content: space-between;
@@ -261,12 +292,6 @@ select:focus {
   border-radius: 8px;
   font-size: 13px;
   cursor: pointer;
-  transition: all 0.15s;
-}
-
-.filter-btn:hover {
-  border-color: #475569;
-  color: #ffffff;
 }
 
 .filter-btn.active {
@@ -276,35 +301,6 @@ select:focus {
   font-weight: 600;
 }
 
-.priority-legend {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.legend-pill {
-  font-size: 12px;
-  padding: 4px 10px;
-  border-radius: 999px;
-  font-weight: 600;
-}
-
-.legend-pill.high {
-  background: rgba(239, 68, 68, 0.15);
-  color: #fca5a5;
-}
-
-.legend-pill.medium {
-  background: rgba(245, 158, 11, 0.15);
-  color: #fcd34d;
-}
-
-.legend-pill.low {
-  background: rgba(16, 185, 129, 0.15);
-  color: #6ee7b7;
-}
-
-/* Список задач */
 .task-list {
   list-style: none;
   display: flex;
@@ -374,106 +370,31 @@ select:focus {
 
 .panel-footer {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
+  justify-content: flex-end;
   padding-top: 16px;
   border-top: 1px solid #1f2937;
 }
 
-.storage-note {
-  font-size: 13px;
-  color: #64748b;
-}
-
-.btn-secondary {
-  background: transparent;
-  border: 1px solid #2b3a55;
-  color: #cbd5e1;
-  padding: 9px 16px;
-  border-radius: 8px;
-  font-size: 13px;
-  cursor: pointer;
-}
-
-.btn-secondary:hover {
-  color: #ffffff;
-  border-color: #475569;
-  background: rgba(255, 255, 255, 0.04);
-}
-
-/* Карточки на остальных вкладках */
-.cards-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 16px;
-  margin-bottom: 20px;
-}
-
-.info-card {
-  background: #090e1a;
-  border: 1px solid #1e293b;
-  border-radius: 14px;
-  padding: 20px;
-}
-
-.info-card.border-high { border-top: 3px solid #ef4444; }
-.info-card.border-medium { border-top: 3px solid #f59e0b; }
-.info-card.border-low { border-top: 3px solid #10b981; }
-
-.info-card h3 {
-  font-size: 17px;
-  margin: 12px 0 8px;
-}
-
-.info-card p {
-  color: #94a3b8;
-  font-size: 14px;
-  line-height: 1.5;
-}
-
-.card-tag {
-  display: inline-block;
-  font-size: 12px;
-  font-weight: 600;
-  padding: 4px 10px;
-  border-radius: 999px;
-}
-
-.card-tag.high { background: rgba(239, 68, 68, 0.15); color: #fca5a5; }
-.card-tag.medium { background: rgba(245, 158, 11, 0.15); color: #fcd34d; }
-.card-tag.low { background: rgba(16, 185, 129, 0.15); color: #6ee7b7; }
-.card-tag.neutral { background: rgba(59, 130, 246, 0.15); color: #93c5fd; }
-.card-tag.code { background: rgba(168, 85, 247, 0.15); color: #d8b4fe; font-family: monospace; }
-
-.rules-box {
-  background: #090e1a;
-  border: 1px solid #1e293b;
-  border-radius: 14px;
-  padding: 20px;
-}
-
-.rules-box h3 {
-  font-size: 17px;
-  margin-bottom: 12px;
-}
-
-.rules-list {
-  list-style: none;
+.action-row {
   display: flex;
-  flex-direction: column;
-  gap: 10px;
-  color: #cbd5e1;
-  font-size: 14px;
-  line-height: 1.5;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
 }
 
-.rules-list code {
-  background: #1e293b;
-  padding: 2px 6px;
-  border-radius: 4px;
-  color: #93c5fd;
+.tab-feedback {
+  margin-top: 14px;
+  min-height: 22px;
+  font-size: 14px;
+  color: #94a3b8;
+}
+
+.tab-feedback.is-ok {
+  color: #6ee7b7;
+}
+
+.tab-feedback.is-error {
+  color: #f87171;
 }
 
 @media (max-width: 720px) {

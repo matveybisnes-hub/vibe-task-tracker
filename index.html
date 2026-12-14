@@ -8,192 +8,156 @@
 </head>
 <body>
   <div class="workspace">
-    <!-- Скрытые переключатели вкладок (работают на чистом CSS без правки JS) -->
     <input type="radio" name="app-tabs" id="tab-tasks" class="tab-radio" checked />
-    <input type="radio" name="app-tabs" id="tab-guide" class="tab-radio" />
-    <input type="radio" name="app-tabs" id="tab-scenarios" class="tab-radio" />
-    <input type="radio" name="app-tabs" id="tab-about" class="tab-radio" />
+    <input type="radio" name="app-tabs" id="tab-quick" class="tab-radio" />
+    <input type="radio" name="app-tabs" id="tab-controls" class="tab-radio" />
+    <input type="radio" name="app-tabs" id="tab-demo" class="tab-radio" />
 
     <header class="topbar">
       <div class="brand">
         <div class="brand-logo">VT</div>
         <div>
           <h1>Vibe Task Tracker</h1>
-          <p class="subtitle">Рабочее пространство для управления задачами спринта</p>
+          <p class="subtitle">Рабочее пространство управления задачами спринта</p>
         </div>
       </div>
 
       <div class="topbar-status">
         <span id="tasks-counter" class="counter-badge">Осталось: 0</span>
-        <span class="sync-badge">LocalStorage: Активно</span>
+        <span id="total-tasks-badge" class="sync-badge">Всего задач: 0</span>
       </div>
     </header>
 
     <nav class="tabs-nav" aria-label="Разделы приложения">
-      <label for="tab-tasks" class="tab-link" data-tab="tasks">
-        1. Задачи спринта
-      </label>
-      <label for="tab-guide" class="tab-link" data-tab="guide">
-        2. Приоритеты и правила
-      </label>
-      <label for="tab-scenarios" class="tab-link" data-tab="scenarios">
-        3. Сценарии работы
-      </label>
-      <label for="tab-about" class="tab-link" data-tab="about">
-        4. Архитектура MVP
-      </label>
+      <label for="tab-tasks" class="tab-link">1. Задачи спринта</label>
+      <label for="tab-quick" class="tab-link">2. Быстрые действия</label>
+      <label for="tab-controls" class="tab-link">3. Фильтры и массовые действия</label>
+      <label for="tab-demo" class="tab-link">4. Проверка функций</label>
     </nav>
 
     <main class="main-grid">
       <!-- ВКЛАДКА 1: ОСНОВНОЙ ТРЕКЕР ЗАДАЧ -->
       <section class="tab-panel panel-tasks">
         <div class="panel-header">
-          <div>
-            <h2>Управление задачами</h2>
-            <p>Добавляйте задачи, назначайте приоритет, фильтруйте статус и отслеживайте прогресс.</p>
-          </div>
+          <h2>Список задач спринта</h2>
+          <p>Добавление, выбор приоритета, валидация, фильтрация и удаление задач.</p>
         </div>
 
         <form id="task-form" class="task-form" novalidate>
-          <label class="field-label" for="task-input">Новая задача (валидация от 3 символов)</label>
+          <label class="field-label" for="task-input">Новая задача (от 3 символов)</label>
           <div class="input-group">
             <input
               type="text"
               id="task-input"
-              placeholder="Например: Подготовить демо проекта на Vercel..."
+              placeholder="Введите задачу..."
               autocomplete="off"
             />
             <select id="priority-select" aria-label="Приоритет">
-              <option value="low">Низкий приоритет</option>
-              <option value="medium" selected>Средний приоритет</option>
-              <option value="high">Высокий приоритет</option>
+              <option value="low">Низкий</option>
+              <option value="medium" selected>Средний</option>
+              <option value="high">Высокий</option>
             </select>
-            <button type="submit" class="btn-primary">Добавить задачу</button>
+            <button type="submit" class="btn-primary">Добавить</button>
           </div>
           <p id="error-message" class="error-message" aria-live="polite"></p>
         </form>
 
         <div class="toolbar">
           <div class="filters" role="group" aria-label="Фильтр задач">
-            <button type="button" class="filter-btn active" data-filter="all">Все задачи</button>
+            <button type="button" class="filter-btn active" data-filter="all">Все</button>
             <button type="button" class="filter-btn" data-filter="active">Активные</button>
             <button type="button" class="filter-btn" data-filter="completed">Выполненные</button>
-          </div>
-
-          <div class="priority-legend" aria-label="Цветовая индикация">
-            <span class="legend-pill high">Высокий</span>
-            <span class="legend-pill medium">Средний</span>
-            <span class="legend-pill low">Низкий</span>
           </div>
         </div>
 
         <ul id="task-list" class="task-list"></ul>
 
-        <footer class="panel-footer">
-          <span class="storage-note">Все изменения автоматически сохраняются в памяти браузера</span>
+        <div class="panel-footer">
           <button type="button" id="clear-completed" class="btn-secondary">
             Очистить выполненные
           </button>
-        </footer>
-      </section>
-
-      <!-- ВКЛАДКА 2: ПРИОРИТЕТЫ И ПРАВИЛА ВАЛИДАЦИИ -->
-      <section class="tab-panel panel-guide">
-        <div class="panel-header">
-          <div>
-            <h2>Система приоритетов и проверка данных</h2>
-            <p>Как приложение защищает данные от ошибок ввода и распределяет нагрузку.</p>
-          </div>
-        </div>
-
-        <div class="cards-grid">
-          <article class="info-card border-high">
-            <span class="card-tag high">Высокий приоритет</span>
-            <h3>Критичные задачи спринта</h3>
-            <p>Задачи с жёстким дедлайном: деплой, исправление багов, подготовка к защите проекта.</p>
-          </article>
-
-          <article class="info-card border-medium">
-            <span class="card-tag medium">Средний приоритет</span>
-            <h3>Плановая разработка</h3>
-            <p>Основные функции интерфейса, улучшение стилей, проверка фильтров и пользовательских сценариев.</p>
-          </article>
-
-          <article class="info-card border-low">
-            <span class="card-tag low">Низкий приоритет</span>
-            <h3>Дополнительные улучшения</h3>
-            <p>Косметические правки, рефакторинг комментариев и второстепенные заметки.</p>
-          </article>
-        </div>
-
-        <div class="rules-box">
-          <h3>Встроенная защита от некорректного ввода</h3>
-          <ul class="rules-list">
-            <li><strong>Защита от пустых строк:</strong> пробелы в начале и конце автоматически обрезаются методом <code>.trim()</code>.</li>
-            <li><strong>Минимальная длина:</strong> название задачи должно содержать минимум 3 символа, иначе выводится предупреждение.</li>
-            <li><strong>Безопасный рендеринг:</strong> спецсимволы HTML экранируются перед выводом в DOM.</li>
-          </ul>
         </div>
       </section>
 
-      <!-- ВКЛАДКА 3: СЦЕНАРИИ ИСПОЛЬЗОВАНИЯ -->
-      <section class="tab-panel panel-scenarios">
+      <!-- ВКЛАДКА 2: БЫСТРЫЕ ДЕЙСТВИЯ ПО ПРИОРИТЕТАМ (БЕЗ ПЕРЕХОДА НА 1 ВКЛАДКУ) -->
+      <section class="tab-panel panel-quick">
         <div class="panel-header">
-          <div>
-            <h2>Сценарии использования трекера</h2>
-            <p>Практические способы работы с приложением в учебном и командном процессе.</p>
-          </div>
+          <h2>Быстрое добавление задачи с приоритетом</h2>
+          <p>Создаёт задачу прямо из этой вкладки, не перебрасывая на первую страницу.</p>
         </div>
 
-        <div class="cards-grid">
-          <article class="info-card">
-            <span class="card-tag neutral">Сценарий 1</span>
-            <h3>Подготовка к экзамену и защите</h3>
-            <p>Разбейте подготовку на короткие шаги: проверка репозитория, тест деплоя, репетиция демо на 5 минут.</p>
-          </article>
-
-          <article class="info-card">
-            <span class="card-tag neutral">Сценарий 2</span>
-            <h3>Ежедневный личный спринт</h3>
-            <p>Используйте фильтр «Активные», чтобы фокусироваться только на невыполненных задачах, а в конце дня нажимайте «Очистить выполненные».</p>
-          </article>
-
-          <article class="info-card">
-            <span class="card-tag neutral">Сценарий 3</span>
-            <h3>Контроль багов после релиза</h3>
-            <p>Заносите найденные недочёты с высоким приоритетом и закрывайте их по мере исправления и пуша в GitHub.</p>
-          </article>
+        <div class="input-group">
+          <input
+            type="text"
+            id="quick-task-input"
+            placeholder="Быстрая задача (от 3 символов)..."
+            autocomplete="off"
+          />
+          <button type="button" class="btn-small btn-high" data-quick-add="high">
+            + Высокий
+          </button>
+          <button type="button" class="btn-small btn-medium" data-quick-add="medium">
+            + Средний
+          </button>
+          <button type="button" class="btn-small btn-low" data-quick-add="low">
+            + Низкий
+          </button>
         </div>
+
+        <p id="quick-feedback" class="tab-feedback" aria-live="polite"></p>
       </section>
 
-      <!-- ВКЛАДКА 4: АРХИТЕКТУРА MVP -->
-      <section class="tab-panel panel-about">
+      <!-- ВКЛАДКА 3: ФИЛЬТРЫ И МАССОВЫЕ ДЕЙСТВИЯ (БЕЗ ПЕРЕХОДА НА 1 ВКЛАДКУ) -->
+      <section class="tab-panel panel-controls">
         <div class="panel-header">
-          <div>
-            <h2>Модульная архитектура проекта</h2>
-            <p>Приложение разделено на независимые слои ответственности без дублирования кода.</p>
-          </div>
+          <h2>Фильтры и массовые операции</h2>
+          <p>Меняют состояние задач и фильтров, оставаясь на текущей вкладке.</p>
         </div>
 
-        <div class="cards-grid">
-          <article class="info-card">
-            <span class="card-tag code">js/app.js</span>
-            <h3>Контроллер и события</h3>
-            <p>Обрабатывает отправку формы, валидацию длины текста, переключение фильтров, удаление и очистку списка.</p>
-          </article>
-
-          <article class="info-card">
-            <span class="card-tag code">js/ui.js</span>
-            <h3>Слой интерфейса (DOM)</h3>
-            <p>Отвечает за отрисовку карточек задач, подсветку активного фильтра, счётчик оставшихся задач и вывод ошибок.</p>
-          </article>
-
-          <article class="info-card">
-            <span class="card-tag code">js/storage.js</span>
-            <h3>Хранилище и безопасность</h3>
-            <p>Сохраняет и загружает состояние из <code>localStorage</code> в формате JSON и экранирует пользовательский ввод.</p>
-          </article>
+        <div class="action-row">
+          <button type="button" class="btn-secondary" data-local-filter="all">Фильтр: Все</button>
+          <button type="button" class="btn-secondary" data-local-filter="active">Фильтр: Активные</button>
+          <button type="button" class="btn-secondary" data-local-filter="completed">Фильтр: Выполненные</button>
         </div>
+
+        <div class="action-row">
+          <button type="button" class="btn-primary" id="toggle-all-btn">
+            Отметить / снять все задачи
+          </button>
+          <button type="button" class="btn-secondary" id="tab-clear-completed-btn">
+            Удалить выполненные задачи
+          </button>
+        </div>
+
+        <p id="controls-feedback" class="tab-feedback" aria-live="polite"></p>
+      </section>
+
+      <!-- ВКЛАДКА 4: ПРОВЕРКА ОТДЕЛЬНЫХ ФУНКЦИЙ (БЕЗ ПЕРЕХОДА НА 1 ВКЛАДКУ) -->
+      <section class="tab-panel panel-demo">
+        <div class="panel-header">
+          <h2>Проверка отдельных функций</h2>
+          <p>Запускает функции проверки текста, подсчёта по приоритетам и сброса фильтра.</p>
+        </div>
+
+        <div class="input-group">
+          <input
+            type="text"
+            id="check-text-input"
+            placeholder="Введите текст для проверки валидации..."
+            autocomplete="off"
+          />
+          <button type="button" class="btn-primary" id="run-text-check-btn">
+            Проверить текст
+          </button>
+          <button type="button" class="btn-secondary" id="count-priorities-btn">
+            Посчитать приоритеты
+          </button>
+          <button type="button" class="btn-secondary" id="reset-filter-btn">
+            Сбросить фильтр
+          </button>
+        </div>
+
+        <p id="demo-feedback" class="tab-feedback" aria-live="polite"></p>
       </section>
     </main>
   </div>
